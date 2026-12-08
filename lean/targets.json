@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-020608-C998-AlsinaiAhmedTadpoleLowerDetourNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T(m,n)$ consist of the cycle $C_m$ on labels $c_0,\\ldots,c_{m-1}$ and the attached path $c_0,t_1,\\ldots,t_n$ of $n$ edges. The detour distance $D_G(u,v)$ is the edge length of a longest simple path with those endpoints, with $D_G(u,u)=0$. A detour different-distance set (DDD set) is a nonempty proper vertex set $S$ such that each vertex outside $S$ has pairwise distinct detour distances to the vertices in $S$. The lower detour different-distance number $\\mathrm{dd}_D(G)$ is the least size of a DDD set that is maximal under inclusion.\n\nFor cycle labels $x,u$, put $d(x,x)=0$ and $d(x,u)=m-\\min(|x-u|,m-|x-u|)$ for $x\\ne u$, and set $R_u=d(0,u)$. Form the finite index set $\\Lambda$ of triples $\\lambda=(C,a,s)$. The permitted cycle parts $C$ are any singleton, any pair of opposite parity for even $m$, and any residue class $\\{x\\in\\{0,\\ldots,m-1\\}:x\\equiv r\\pmod q\\}$ for an odd divisor $q>1$ of $m$ with $m/q\\ge3$ and $1\\le r<q$. For each $C$, use $(a,s)=(0,1)$ for an empty tail or any $1\\le a,s\\le n$ with $s$ odd.\n\nFor $a>0$ let $P_\\lambda(i)$ be $1$ exactly when both conditions hold, and $0$ otherwise.\n\n1. For every $u\\in C$ and cycle label $x\\notin C$, $d(x,u)\\ne R_x+i$.\n2. For every $u\\in C$ with $i>R_u$ and $i\\equiv R_u\\pmod 2$, one has $i\\ge R_u+2a$ and $2s\\mid i-R_u-2a$.\n\nSet $L_\\lambda=0$ when $a=0$. For $a>0$, set\n$$\nL_\\lambda=\\sum_{j=0}^{\\lfloor(n-a)/s\\rfloor}\\prod_{k=0}^j P_\\lambda(a+ks).\n$$\nWrite $C_\\lambda=C$, $A_\\lambda=\\{a+js:0\\le j<L_\\lambda\\}$ and $w_\\lambda=|C_\\lambda|+L_\\lambda$. For $[Q]$ the indicator of $Q$, define\n$$\nE_\\lambda=\\sum_{\\mu\\in\\Lambda}[w_\\lambda<w_\\mu][C_\\lambda\\subseteq C_\\mu][A_\\lambda\\subseteq A_\\mu].\n$$\nFor indices $\\lambda=(C,a,s)$ and $\\mu=(C',a',s')$, the last test is automatic when $L_\\lambda=0$. Otherwise it requires $L_\\mu>0$, $a'\\le a$, $a+s(L_\\lambda-1)\\le a'+s'(L_\\mu-1)$, $s'\\mid a-a'$, and either $L_\\lambda=1$ or $s'\\mid s$.\n\nShow that for every $m\\ge3$ and $n\\ge1$, the set of weights with $E_\\lambda=0$ is nonempty and\n$$\n\\mathrm{dd}_D\\bigl(T(m,n)\\bigr)\n=\\min_{\\lambda\\in\\Lambda,\\ E_\\lambda=0}w_\\lambda\n=1+\\sum_{k=1}^n Z\\!\\left(\\sum_{\\lambda\\in\\Lambda}[w_\\lambda\\le k] Z(E_\\lambda)\\right),\n\\qquad Z(b)=\\left\\lfloor\\frac{1}{1+b}\\right\\rfloor.\n$$\nThe displayed value must be attained by an inclusion-maximal DDD set and be a lower bound for the size of every inclusion-maximal DDD set.",
+          "title": "The Lower Detour Different-Distance Number of Tadpoles (Alsinai and Ahmed, Problem 4.3)",
+          "value": "The formulas reduce an extremal problem about simple paths and inclusion-maximal vertex sets to finite arithmetic in the cycle and tail lengths."
+        },
+        "zh": {
+          "statement": "蝌蚪图 $T(m,n)$ 由顶点为 $c_0,\\ldots,c_{m-1}$ 的环 $C_m$ 和在 $c_0$ 处接上的 $n$ 边路径 $c_0,t_1,\\ldots,t_n$ 构成。绕行距离 $D_G(u,v)$ 是两端点之间最长简单路径的边数，且 $D_G(u,u)=0$。若非空真顶点子集 $S$ 满足每个 $S$ 外顶点到 $S$ 内各顶点的绕行距离两两不同，则称 $S$ 为绕行异距集（DDD 集）。下绕行异距数 $\\mathrm{dd}_D(G)$ 是所有按包含关系极大的 DDD 集中的最小基数。\n\n对环标号 $x,u$，令 $d(x,x)=0$，当 $x\\ne u$ 时令 $d(x,u)=m-\\min(|x-u|,m-|x-u|)$，并记 $R_u=d(0,u)$。构造有限指标集 $\\Lambda$，其元素为三元组 $\\lambda=(C,a,s)$。环部 $C$ 可以是任意单点、当 $m$ 为偶数时任意一对奇偶性不同的标号，或剩余类 $\\{x\\in\\{0,\\ldots,m-1\\}:x\\equiv r\\pmod q\\}$，其中 $q>1$ 是 $m$ 的奇因子，$m/q\\ge3$ 且 $1\\le r<q$。对每个 $C$，取 $(a,s)=(0,1)$ 表示尾部为空，或取满足 $1\\le a,s\\le n$ 且 $s$ 为奇数的任意一对。\n\n对 $a>0$，当以下两个条件都成立时令 $P_\\lambda(i)=1$，其余情形令 $P_\\lambda(i)=0$。\n\n1. 对每个 $u\\in C$ 和每个环标号 $x\\notin C$，有 $d(x,u)\\ne R_x+i$。\n2. 对每个满足 $i>R_u$ 且 $i\\equiv R_u\\pmod 2$ 的 $u\\in C$，有 $i\\ge R_u+2a$ 且 $2s\\mid i-R_u-2a$。\n\n当 $a=0$ 时令 $L_\\lambda=0$。对 $a>0$，令\n$$\nL_\\lambda=\\sum_{j=0}^{\\lfloor(n-a)/s\\rfloor}\\prod_{k=0}^j P_\\lambda(a+ks).\n$$\n记 $C_\\lambda=C$、$A_\\lambda=\\{a+js:0\\le j<L_\\lambda\\}$ 和 $w_\\lambda=|C_\\lambda|+L_\\lambda$。以 $[Q]$ 表示命题 $Q$ 的示性函数，定义\n$$\nE_\\lambda=\\sum_{\\mu\\in\\Lambda}[w_\\lambda<w_\\mu][C_\\lambda\\subseteq C_\\mu][A_\\lambda\\subseteq A_\\mu].\n$$\n对指标 $\\lambda=(C,a,s)$ 和 $\\mu=(C',a',s')$，当 $L_\\lambda=0$ 时最后一项包含关系自动成立。当 $L_\\lambda>0$ 时，该包含关系要求 $L_\\mu>0$、$a'\\le a$、$a+s(L_\\lambda-1)\\le a'+s'(L_\\mu-1)$、$s'\\mid a-a'$，且 $L_\\lambda=1$ 或 $s'\\mid s$。\n\n证明对所有 $m\\ge3$、$n\\ge1$，满足 $E_\\lambda=0$ 的指标的权重集合非空，且\n$$\n\\mathrm{dd}_D\\bigl(T(m,n)\\bigr)\n=\\min_{\\lambda\\in\\Lambda,\\ E_\\lambda=0}w_\\lambda\n=1+\\sum_{k=1}^n Z\\!\\left(\\sum_{\\lambda\\in\\Lambda}[w_\\lambda\\le k] Z(E_\\lambda)\\right),\n\\qquad Z(b)=\\left\\lfloor\\frac{1}{1+b}\\right\\rfloor.\n$$\n该值须由一个按包含关系极大的 DDD 集达到，且是每个按包含关系极大的 DDD 集基数的下界。",
+          "title": "蝌蚪图的下绕行异距数（Alsinai 与 Ahmed，问题 4.3）",
+          "value": "两种公式把一个涉及简单路径与按包含关系极大的顶点集的极值问题，化为由环长与尾长决定的有限算术计算。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ammar Alsinai",
+          "Hanan Ahmed"
+        ],
+        "locator": "§4, p. 13, Problem 4.3, the clause asking for the lower number for tadpoles. Definition 1.1 is on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Alsinai and Ahmed compute the case (m,n)=(3,1) in Example 1.2. The full candidate minimum, finite indicator sum, and attainment and lower bound for every m ≥ 3 and n ≥ 1 are formalized in the TrureTuring project at the linked fixed commit.",
+        "revision": "94e7e68f65c4c255369605181ccbaaa3f2c89dcf",
+        "sha256": "43f81104ba84ac01390d89c7919cb7a32ab5b136d40094f506c4fcbd46d8e48d"
+      },
+      "state": "preparing",
+      "target_digest": "64cfa614ae6b99eccf3d3f3c915a92ceff273f443e40d1f7e4fd65a875a2ce93"
+    }
+  }
 }

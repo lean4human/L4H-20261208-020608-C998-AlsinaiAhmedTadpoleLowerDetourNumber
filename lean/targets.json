@@ -24,6 +24,30 @@
           "value": "两种公式把一个涉及简单路径与按包含关系极大的顶点集的极值问题，化为由环长与尾长决定的有限算术计算。"
         }
       },
+      "review": {
+        "boundary_cases": "The check includes the triangle and single-edge tail, empty selected tails, first-test failure, singleton prefixes and the bound n+1.",
+        "correspondence": {
+          "conclusion": "The value equals both the least retained candidate weight and the finite indicator sum. A native inclusion-maximal DDD set realizes the value and all such sets have at least that size.",
+          "correspondence": "The native graph, distance and order set agree definitionally with the fixed upstream module. Indexed candidates are DDD and cover every DDD set by inclusion, so native maximal sets equal containing candidates and candidates without a strict candidate superset are native maximal.",
+          "definitions": "Definition 1.1 uses the longest simple path edge length and nonempty proper DDD sets. Pages 1–2 require maximality with respect to inclusion. Lean uses native SimpleGraph paths and the Finset subset order.",
+          "hypotheses": "The two parameters are natural numbers with 3 ≤ m and 1 ≤ n. Fin m gives the cycle labels, and Fin n gives the positive tail heights after adding one to the label.",
+          "reviewer": "site-review-8GiytnaQsIyQaG3z-tItOmPjx5T15VnoNprYKwDNq3E",
+          "scope": "Ammar Alsinai and Hanan Ahmed posed the tadpole lower-number question in arXiv:2611.26653v1, Problem 4.3, p. 13, and computed T(3,1) in Example 1.2, p. 2. The full candidate prescription and proof are credited to the TrureTuring project at 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+          "source_statement": "Problem 4.3, p. 13, asks to determine the lower detour different-distance number of tadpoles. The frozen manuscript gives two explicit forms of the value."
+        },
+        "dependencies": "The frozen target uses only Mathlib. The proof adapter pins TrureTuring 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83 and uses Tadpole.NativeClosure, Tadpole.CandidateCoverage and Tadpole.LowerDetourNumber.",
+        "domains": "The two parameters are natural numbers with 3 ≤ m and 1 ≤ n. Fin m gives the cycle labels, and Fin n gives the positive tail heights after adding one to the label.",
+        "evidence": {
+          "audit_sha256": "5d5ce2c301401ca6c7a24db275e227aee8916d59d28c1bbd6a64a50c113fa383",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb9420e2dba5bb3325bfbbeca758d686826bf2cc00eff7f349790f8718d78817"
+        },
+        "nonvacuity": "For every allowed pair of parameters the vertex set is finite, has at least four vertices, and admits singleton DDD sets. The entire attached path including the attachment is maximal and has n+1 vertices, giving a retained weight.",
+        "preparer": "site-publication-94e7e68f65c4c255369605181ccbaaa3f2c89dcf",
+        "reviewer": "site-review-8GiytnaQsIyQaG3z-tItOmPjx5T15VnoNprYKwDNq3E",
+        "source_sha256": "43f81104ba84ac01390d89c7919cb7a32ab5b136d40094f506c4fcbd46d8e48d",
+        "target_digest": "64cfa614ae6b99eccf3d3f3c915a92ceff273f443e40d1f7e4fd65a875a2ce93"
+      },
       "source": {
         "authors": [
           "Ammar Alsinai",
@@ -35,7 +59,7 @@
         "revision": "94e7e68f65c4c255369605181ccbaaa3f2c89dcf",
         "sha256": "43f81104ba84ac01390d89c7919cb7a32ab5b136d40094f506c4fcbd46d8e48d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "64cfa614ae6b99eccf3d3f3c915a92ceff273f443e40d1f7e4fd65a875a2ce93"
     }
   }

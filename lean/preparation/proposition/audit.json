@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a diagonal endpoint the nil path gives zero. At n=1 the path graph on the positive heights has one vertex and the attachment edge is the only tail edge.",
+      "clause": "native-graph-distance",
+      "conclusion": "Each of the cycle, tail and mixed path-length formulas is attained and bounds all native simple paths. The supremum equals that length.",
+      "definitions": "The sum of Fin m and Fin n encodes the cycle and positive-height vertices. The single cross edge joins cycle label zero to tail height one. Native Walk.IsPath and Walk.length give exactly the simple path edge lengths.",
+      "dependencies": "NativeClosure proves the path-length correspondence by restricting paths to each side of the cut and by splitting or concatenating at the attachment.",
+      "hypotheses": "The cycle has length at least three. A positive tail length gives the first tail vertex and hence the attachment edge.",
+      "nonvacuity": "For every allowed pair of parameters the vertex set is finite, has at least four vertices, and admits singleton DDD sets. The entire attached path including the attachment is maximal and has n+1 vertices, giving a retained weight.",
+      "quantifiers": "The two parameters are natural numbers with 3 ≤ m and 1 ≤ n. Fin m gives the cycle labels, and Fin n gives the positive tail heights after adding one to the label.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed the tadpole lower-number question in arXiv:2611.26653v1, Problem 4.3, p. 13, and computed T(3,1) in Example 1.2, p. 2. The full candidate prescription and proof are credited to the TrureTuring project at 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton satisfies the pairwise requirement and the full vertex set is excluded explicitly.",
+      "clause": "ddd-and-maximality",
+      "conclusion": "maximalOrders contains precisely the cardinalities of inclusion-maximal DDD sets. Its least element is the lower number.",
+      "definitions": "IsDDD requires a nonempty proper Finset with distinct distances from every outside vertex to distinct selected vertices. Finset Maximal uses the subset order.",
+      "dependencies": "Mathlib defines the Finset subset order and Maximal; NativeClosure transports DDD to tie closure.",
+      "hypotheses": "The observers are outside S and the compared vertices are distinct members of S, as in Definition 1.1.",
+      "nonvacuity": "For every allowed pair of parameters the vertex set is finite, has at least four vertices, and admits singleton DDD sets. The entire attached path including the attachment is maximal and has n+1 vertices, giving a retained weight.",
+      "quantifiers": "The two parameters are natural numbers with 3 ≤ m and 1 ≤ n. Fin m gives the cycle labels, and Fin n gives the positive tail heights after adding one to the label.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed the tadpole lower-number question in arXiv:2611.26653v1, Problem 4.3, p. 13, and computed T(3,1) in Example 1.2, p. 2. The full candidate prescription and proof are credited to the TrureTuring project at 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Full cycle parts and residue classes through the attachment of size at least three are excluded by native tie closure. Singletons include the attachment.",
+      "clause": "cycle-and-tail-indices",
+      "conclusion": "The product of the finite cycle-part and tail-parameter sets gives all indices in the manuscript.",
+      "definitions": "The maximum of the two modular offsets gives the longer cyclic arc and zero on the diagonal. The cycle parts are singletons, opposite-parity pairs for even m, and nonzero residue classes with odd divisor q>1 and m/q≥3.",
+      "dependencies": "CycleClassification and NativeCycleCover classify nonempty cycle parts and show that the listed parts are proper and have distinct attachment depths.",
+      "hypotheses": "Tail parameters are the empty code (0,1) or a and s in [1,n] with s odd. The residue condition gives 1≤r<q, and such a divisor q fits in Fin m.",
+      "nonvacuity": "For every allowed pair of parameters the vertex set is finite, has at least four vertices, and admits singleton DDD sets. The entire attached path including the attachment is maximal and has n+1 vertices, giving a retained weight.",
+      "quantifiers": "The two parameters are natural numbers with 3 ≤ m and 1 ≤ n. Fin m gives the cycle labels, and Fin n gives the positive tail heights after adding one to the label.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed the tadpole lower-number question in arXiv:2611.26653v1, Problem 4.3, p. 13, and computed T(3,1) in Example 1.2, p. 2. The full candidate prescription and proof are credited to the TrureTuring project at 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-tail branch returns zero. A first-test failure gives length zero even at positive a. A forced tail observer is earlier than i.",
+      "clause": "mixed-tests-and-prefix",
+      "conclusion": "Each product contributes one precisely when all earlier tests and the current one pass, so prefixLength counts the longest passing prefix. The weight adds its length to the cycle cardinality.",
+      "definitions": "Outside cycle observers use d(x,u) and R_x+i. For a positive integral forced tail observer, j=(i-R_u)/2 belongs to the same progression precisely by the lower bound and divisibility test.",
+      "dependencies": "CandidateCoverage proves the longest-prefix identity, the observer tests, and that every realized candidate is DDD.",
+      "hypotheses": "For an indexed nonempty tail, a and s are positive and the selected heights are at most n. Parity and i>R_u select exactly the positive integral observer heights.",
+      "nonvacuity": "For every allowed pair of parameters the vertex set is finite, has at least four vertices, and admits singleton DDD sets. The entire attached path including the attachment is maximal and has n+1 vertices, giving a retained weight.",
+      "quantifiers": "The two parameters are natural numbers with 3 ≤ m and 1 ≤ n. Fin m gives the cycle labels, and Fin n gives the positive tail heights after adding one to the label.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed the tadpole lower-number question in arXiv:2611.26653v1, Problem 4.3, p. 13, and computed T(3,1) in Example 1.2, p. 2. The full candidate prescription and proof are credited to the TrureTuring project at 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty tails are automatically included. Singletons require a congruent start and endpoint bounds, with no divisibility requirement on the source step. Repeated realizations do not affect the zero test.",
+      "clause": "strict-extensions",
+      "conclusion": "Cycle and tail inclusion plus a strictly greater weight characterize strict supersets. Zero extensions characterizes maximal candidates and gives retainedWeights.",
+      "definitions": "Tail inclusion uses its endpoints, congruent starts, and divisibility of steps when the contained prefix has two or more terms. The two vertex sides are disjoint.",
+      "dependencies": "CandidateCoverage proves the arithmetic count and its correspondence with native maximality using candidate_isDDD and exists_candidate_superset.",
+      "hypotheses": "For indexed candidates both steps are positive. The finite progression lengths and ranges are those defined in the preceding clause.",
+      "nonvacuity": "For every allowed pair of parameters the vertex set is finite, has at least four vertices, and admits singleton DDD sets. The entire attached path including the attachment is maximal and has n+1 vertices, giving a retained weight.",
+      "quantifiers": "The two parameters are natural numbers with 3 ≤ m and 1 ≤ n. Fin m gives the cycle labels, and Fin n gives the positive tail heights after adding one to the label.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed the tadpole lower-number question in arXiv:2611.26653v1, Problem 4.3, p. 13, and computed T(3,1) in Example 1.2, p. 2. The full candidate prescription and proof are credited to the TrureTuring project at 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the minimum is 1 every summand vanishes. When it is n+1 all n outer summands are one. The (3,1) source example gives two.",
+      "clause": "formula",
+      "conclusion": "The outer sum counts the positive k below the least retained weight. At the resulting value, IsLeast asserts both realization and the lower bound, and the other conjunct asserts the nonempty retained minimum equals it.",
+      "definitions": "Natural division makes zeroIndicator one exactly at zero. The inner sum is positive exactly when some retained weight is at most k.",
+      "dependencies": "LowerDetourNumber provides isLeast_maximalOrders_lowerNumber, retainedCandidateOrders_nonempty, lowerNumber_eq_min and lowerNumber_eq_indicatorSum. The adapter transfers the finite sums by an injective change of index.",
+      "hypotheses": "The full attached path is an inclusion-maximal DDD set of order n+1, and every DDD set has positive size.",
+      "nonvacuity": "For every allowed pair of parameters the vertex set is finite, has at least four vertices, and admits singleton DDD sets. The entire attached path including the attachment is maximal and has n+1 vertices, giving a retained weight.",
+      "quantifiers": "The two parameters are natural numbers with 3 ≤ m and 1 ≤ n. Fin m gives the cycle labels, and Fin n gives the positive tail heights after adding one to the label.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed the tadpole lower-number question in arXiv:2611.26653v1, Problem 4.3, p. 13, and computed T(3,1) in Example 1.2, p. 2. The full candidate prescription and proof are credited to the TrureTuring project at 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum cycle length and single-edge tail are included.",
+      "clause": "parameter-range",
+      "conclusion": "The result covers the full cycle-with-one-attached-path family, with both formulas evaluated for the same m and n.",
+      "definitions": "The tail parameter counts edges in the path starting at the identified attachment vertex. The graph counts that vertex once.",
+      "dependencies": "Mathlib cycleGraph and pathGraph provide the adjacency relations; the frozen target gives the cross edge.",
+      "hypotheses": "The quantified assumptions are exactly 3 ≤ m and 1 ≤ n.",
+      "nonvacuity": "For every allowed pair of parameters the vertex set is finite, has at least four vertices, and admits singleton DDD sets. The entire attached path including the attachment is maximal and has n+1 vertices, giving a retained weight.",
+      "quantifiers": "The two parameters are natural numbers with 3 ≤ m and 1 ≤ n. Fin m gives the cycle labels, and Fin n gives the positive tail heights after adding one to the label.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed the tadpole lower-number question in arXiv:2611.26653v1, Problem 4.3, p. 13, and computed T(3,1) in Example 1.2, p. 2. The full candidate prescription and proof are credited to the TrureTuring project at 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb9420e2dba5bb3325bfbbeca758d686826bf2cc00eff7f349790f8718d78817",
+  "repository": "lean4human/L4H-20261208-020608-C998-AlsinaiAhmedTadpoleLowerDetourNumber",
+  "reviewer_operation": "site-review-8GiytnaQsIyQaG3z-tItOmPjx5T15VnoNprYKwDNq3E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the whole tadpole clause of Problem 4.3 in the fixed v1 PDF and the full bilingual frozen statement against its native Lean target. The source requests this lower number for the entire family. The target uses every m ≥ 3 and n ≥ 1 and gives explicit arithmetic forms, attainment and a lower bound. On one side every maximal DDD set equals a containing sound candidate. On the other side a strict DDD superset of a candidate would extend to a strict candidate superset. The upper number and the other families in Problem 4.3 are separate source asks. Ammar Alsinai and Hanan Ahmed posed the tadpole lower-number question in arXiv:2611.26653v1, Problem 4.3, p. 13, and computed T(3,1) in Example 1.2, p. 2. The full candidate prescription and proof are credited to the TrureTuring project at 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+  "source_digest": "43f81104ba84ac01390d89c7919cb7a32ab5b136d40094f506c4fcbd46d8e48d",
+  "target_id": "proposition"
+}
